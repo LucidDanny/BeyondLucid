@@ -22,18 +22,19 @@ public record ProgressData(
         int scenarioTicksLeft,
         boolean scenarioCompleted
 ) {
-    private static final ResourceLocation NONE = ResourceLocation.fromNamespaceAndPath("lotm", "none");
+    public static final ResourceLocation NONE = ResourceLocation.fromNamespaceAndPath("lotm", "none");
+    public static final int QUICK_SLOT_COUNT = 6;
 
     public static ProgressData empty() {
         return new ProgressData(new HashMap<>(), new ArrayList<>(), 0,
-                new ArrayList<>(List.of(NONE, NONE, NONE)), NONE, 0, false);
+                new ArrayList<>(List.of(NONE, NONE, NONE, NONE, NONE, NONE)), NONE, 0, false);
     }
 
     public static final Codec<ProgressData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.unboundedMap(ResourceLocation.CODEC, Codec.INT).optionalFieldOf("cooldowns", new HashMap<>()).forGetter(ProgressData::cooldowns),
             ResourceLocation.CODEC.listOf().optionalFieldOf("titles", new ArrayList<>()).forGetter(ProgressData::titles),
             Codec.INT.optionalFieldOf("insight", 0).forGetter(ProgressData::insight),
-            ResourceLocation.CODEC.listOf().optionalFieldOf("equippedSlots", new ArrayList<>(List.of(NONE, NONE, NONE))).forGetter(ProgressData::equippedSlots),
+            ResourceLocation.CODEC.listOf().optionalFieldOf("equippedSlots", new ArrayList<>(List.of(NONE, NONE, NONE, NONE, NONE, NONE))).forGetter(ProgressData::equippedSlots),
             ResourceLocation.CODEC.optionalFieldOf("activeScenario", NONE).forGetter(ProgressData::activeScenario),
             Codec.INT.optionalFieldOf("scenarioTicksLeft", 0).forGetter(ProgressData::scenarioTicksLeft),
             Codec.BOOL.optionalFieldOf("scenarioCompleted", false).forGetter(ProgressData::scenarioCompleted)
@@ -77,19 +78,19 @@ public record ProgressData(
         return equip(slot, NONE);
     }
 
-    /** All non-empty equipped abilities with their slot index (for the ability wheel). */
+    /** Returns all six slot entries (including empty ones) with their index. Used by the radial wheel. */
     public List<Slot> wheelSlots() {
         List<Slot> result = new ArrayList<>();
-        for (int i = 0; i < equippedSlots.size(); i++) {
-            ResourceLocation id = equippedSlots.get(i);
-            if (!NONE.equals(id)) result.add(new Slot(i, id));
+        for (int i = 0; i < QUICK_SLOT_COUNT; i++) {
+            ResourceLocation id = i < equippedSlots.size() ? equippedSlots.get(i) : NONE;
+            result.add(new Slot(i, id));
         }
         return result;
     }
 
     public record Slot(int index, ResourceLocation id) {}
 
-    public ProgressData startScenario(ResourceLocation id, int deadlineTicks) {
+public ProgressData startScenario(ResourceLocation id, int deadlineTicks) {
         return new ProgressData(cooldowns, titles, insight, equippedSlots, id, deadlineTicks, false);
     }
 

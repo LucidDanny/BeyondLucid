@@ -3,6 +3,7 @@ package dev.lucid.lotm.network;
 import dev.lucid.lotm.LotmMod;
 import dev.lucid.lotm.state.PlayerState;
 import dev.lucid.lotm.state.PlayerStateProvider;
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -31,8 +32,10 @@ public record SyncPlayerStatePacket(PlayerState state) implements CustomPacketPa
 
     public static void handle(SyncPlayerStatePacket packet, IPayloadContext context) {
         context.enqueueWork(() -> {
-            if (context.player() instanceof ServerPlayer player) {
-                player.setData(PlayerStateProvider.type(), packet.state);
+            // Clientbound packet: update the local client player
+            var mc = Minecraft.getInstance();
+            if (mc.player != null) {
+                mc.player.setData(PlayerStateProvider.type(), packet.state);
             }
         });
     }

@@ -2,7 +2,9 @@ package dev.lucid.lotm.client;
 
 import dev.lucid.lotm.LotmMod;
 import dev.lucid.lotm.client.ui.AbilityWheelScreen;
-import dev.lucid.lotm.client.ui.LotmMenuScreen;
+import dev.lucid.lotm.client.ui.CharacterDossierScreen;
+import dev.lucid.lotm.client.ui.theme.LotmUiPalette;
+import dev.lucid.lotm.client.ui.theme.LotmUiStyle;
 import dev.lucid.lotm.state.PlayerState;
 import dev.lucid.lotm.state.PlayerStateProvider;
 import net.minecraft.client.DeltaTracker;
@@ -31,13 +33,13 @@ public final class LotmModClient {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.screen != null) return;
         while (LotmKeybinds.OPEN_MENU.consumeClick()) {
-            mc.setScreen(new LotmMenuScreen(LotmMenuScreen.Tab.STATUS));
+            mc.setScreen(new CharacterDossierScreen());
         }
         while (LotmKeybinds.OPEN_STATUS.consumeClick()) {
-            mc.setScreen(new LotmMenuScreen(LotmMenuScreen.Tab.STATUS));
+            mc.setScreen(new CharacterDossierScreen());
         }
         while (LotmKeybinds.OPEN_CODEX.consumeClick()) {
-            mc.setScreen(new LotmMenuScreen(LotmMenuScreen.Tab.CODEX));
+            mc.setScreen(new CharacterDossierScreen());
         }
         // Open wheel on initial press of R (hold to expand, release to cast)
         while (LotmKeybinds.WHEEL.consumeClick()) {
@@ -61,19 +63,40 @@ public final class LotmModClient {
         public void render(GuiGraphics g, DeltaTracker deltaTracker) {
             Minecraft mc = Minecraft.getInstance();
             if (mc.player == null || mc.options.hideGui) return;
+
             PlayerState state = mc.player.getData(PlayerStateProvider.type());
-            int x = 6;
-            int y = 6;
-            g.fill(x, y, x + 120, y + 2, 0xFF3FC8FF);
-            g.drawString(mc.font, "SP " + (int) state.spirituality() + "/" + (int) state.maxSpirituality(), x, y + 4, 0xFFD8F4FF, true);
-            g.fill(x, y + 16, x + 120, y + 18, 0xFFFF4040);
-            g.drawString(mc.font, "MAD " + (int) state.madness(), x, y + 20, 0xFFD8F4FF, true);
+            int x = 8;
+            int y = 8;
+            int barW = 140;
+            int barH = 10;
+
+            // Spirituality bar
+            LotmUiStyle.drawProgressBar(g, x, y, barW, barH,
+                    state.maxSpirituality() > 0 ? state.spirituality() / state.maxSpirituality() : 0,
+                    LotmUiPalette.SPIRIT, LotmUiPalette.PANEL_INSET);
+            String spText = "SP " + (int) state.spirituality() + " / " + (int) state.maxSpirituality();
+            g.drawString(mc.font, spText, x + (barW - mc.font.width(spText)) / 2, y + (barH - 9) / 2, LotmUiPalette.IVORY, true);
+
+            y += barH + 6;
+
+            // Madness bar
+            int madColor = state.madness() >= 80 ? LotmUiPalette.CRIMSON
+                    : state.madness() >= 50 ? LotmUiPalette.WARNING : LotmUiPalette.HEALTHY;
+            LotmUiStyle.drawProgressBar(g, x, y, barW, barH,
+                    state.madness() / 100f, madColor, LotmUiPalette.PANEL_INSET);
+            String madText = "MAD " + (int) state.madness() + " / 100";
+            g.drawString(mc.font, madText, x + (barW - mc.font.width(madText)) / 2, y + (barH - 9) / 2, LotmUiPalette.IVORY, true);
 
             dev.lucid.lotm.state.ProgressData progress = mc.player.getData(dev.lucid.lotm.state.PlayerStateProvider.progressType());
-            g.drawString(mc.font, "Insight " + progress.insight(), x, y + 34, 0xFFC8A0FF, true);
             if (progress.hasScenario()) {
+                y += barH + 6;
                 int sec = progress.scenarioTicksLeft() / 20;
-                g.drawString(mc.font, progress.scenarioCompleted() ? "Scenario: objective done" : "Scenario: " + sec + "s", x, y + 46, 0xFFFFD070, true);
+                String scenarioText = progress.scenarioCompleted() ? "Scenario: Complete" : "Scenario: " + sec + "s";
+                LotmUiStyle.drawProgressBar(g, x, y, barW, 8,
+                        progress.scenarioCompleted() ? 1.0f : 1.0f - (float) progress.scenarioTicksLeft() / 600f,
+                        progress.scenarioCompleted() ? LotmUiPalette.HEALTHY : LotmUiPalette.GOLD,
+                        LotmUiPalette.PANEL_INSET);
+                g.drawString(mc.font, scenarioText, x + (barW - mc.font.width(scenarioText)) / 2, y + (8 - 9) / 2, LotmUiPalette.IVORY, true);
             }
         }
     }

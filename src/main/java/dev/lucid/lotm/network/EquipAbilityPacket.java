@@ -35,7 +35,7 @@ public record EquipAbilityPacket(int slot, ResourceLocation abilityId) implement
         context.enqueueWork(() -> {
             if (context.player() instanceof ServerPlayer player) {
                 ProgressData progress = player.getData(PlayerStateProvider.progressType());
-                if (packet.slot < 0 || packet.slot >= progress.equippedSlots().size()) return;
+                if (packet.slot < 0 || packet.slot >= ProgressData.QUICK_SLOT_COUNT) return;
                 ResourceLocation id = packet.abilityId;
                 ResourceLocation NONE = ResourceLocation.fromNamespaceAndPath("lotm", "none");
                 if (!NONE.equals(id) && AbilityEngine.get(id) == null) return;
