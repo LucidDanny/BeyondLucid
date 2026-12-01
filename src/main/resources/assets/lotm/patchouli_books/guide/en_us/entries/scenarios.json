@@ -1,0 +1,15 @@
+{
+  "name": "Scenarios",
+  "icon": "minecraft:writable_book",
+  "category": "lotm:abilities",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Scenarios are timed objectives layered on top of the canon pathway system. Each has a deadline, an Insight reward on success, and a Madness penalty on failure."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "First Vision: use Spirit Vision (slot 1 / Z) before the timer expires. Success grants Insight and the Role Actor title; failure raises Madness."
+    }
+  ]
+}

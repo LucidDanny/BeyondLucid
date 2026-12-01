@@ -1,0 +1,16 @@
+{
+  "name": "Ability Engine",
+  "icon": "minecraft:amethyst_shard",
+  "category": "lotm:abilities",
+  "priority": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Abilities are server-authoritative. Pressing a slot key (Z / X / C) sends a request to the server, which checks your pathway, Spirituality cost and cooldown before anything happens."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Casting has three phases:$(br)$(li)Windup - the ability charges (taking damage interrupts it).$(li)Resolve - the effect fires.$(li)Recovery - you cannot act again yet.$(br)Cooldowns and Spirituality costs are shown when you try to cast."
+    }
+  ]
+}

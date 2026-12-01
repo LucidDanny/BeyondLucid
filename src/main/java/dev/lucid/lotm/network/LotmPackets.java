@@ -18,5 +18,15 @@ public final class LotmPackets {
                 SyncPlayerStatePacket.STREAM_CODEC,
                 SyncPlayerStatePacket::handle
         );
+        registrar.playToClient(
+                SyncProgressPacket.TYPE,
+                SyncProgressPacket.STREAM_CODEC,
+                SyncProgressPacket::handle
+        );
+        registrar.playToServer(
+                UseAbilityPacket.TYPE,
+                UseAbilityPacket.STREAM_CODEC,
+                UseAbilityPacket::handle
+        );
     }
 }

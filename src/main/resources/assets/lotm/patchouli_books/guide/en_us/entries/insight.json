@@ -1,0 +1,15 @@
+{
+  "name": "Insight",
+  "icon": "minecraft:experience_bottle",
+  "category": "lotm:abilities",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Insight is a non-canon progression currency earned by completing scenarios. It is shown on the HUD and in the Status Panel."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Insight and cooldowns persist through save/reload and death (copyOnDeath), and sync to the client on login and respawn."
+    }
+  ]
+}

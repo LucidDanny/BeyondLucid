@@ -2,6 +2,7 @@ package dev.lucid.lotm.state;
 
 import dev.lucid.lotm.LotmMod;
 import dev.lucid.lotm.network.SyncPlayerStatePacket;
+import dev.lucid.lotm.network.SyncProgressPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
@@ -22,10 +23,21 @@ public final class PlayerStateProvider {
                             .copyOnDeath()
                             .build());
 
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<ProgressData>> PROGRESS =
+            ATTACHMENTS.register("progress",
+                    () -> AttachmentType.builder(ProgressData::empty)
+                            .serialize(ProgressData.CODEC)
+                            .copyOnDeath()
+                            .build());
+
     private PlayerStateProvider() {}
 
     public static AttachmentType<PlayerState> type() {
         return PLAYER_STATE.get();
+    }
+
+    public static AttachmentType<ProgressData> progressType() {
+        return PROGRESS.get();
     }
 
     public static void register(IEventBus modBus) {
@@ -37,12 +49,14 @@ public final class PlayerStateProvider {
     private static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             SyncPlayerStatePacket.send(player);
+            SyncProgressPacket.send(player);
         }
     }
 
     private static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             SyncPlayerStatePacket.send(player);
+            SyncProgressPacket.send(player);
         }
     }
 }

@@ -1,0 +1,15 @@
+{
+  "name": "Spirit Vision",
+  "icon": "minecraft:amethyst_cluster",
+  "category": "lotm:abilities",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The Seer's first ability. Costs 15 Spirituality, 3s cooldown. On cast you gaze beyond the veil, revealing the unseen for a moment."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Equipped automatically in slot 1 (Z) when you drink your first Beyonder Potion. Completing the First Vision scenario with it grants titles and Insight."
+    }
+  ]
+}

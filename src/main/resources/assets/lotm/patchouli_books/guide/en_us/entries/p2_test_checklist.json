@@ -1,0 +1,24 @@
+{
+  "name": "P2 Test Checklist",
+  "icon": "minecraft:writable_book",
+  "category": "lotm:changelog",
+  "priority": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Everything changed in the P2 commit, to test in-game.$(br)$(li)Drink the Beyonder Potion: Spirit Vision is auto-equipped to slot 1; Seer title granted (+10 max SP); First Vision scenario starts."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)Press Z: after a 0.25s windup, Spirit Vision fires (chime + message), costs 15 SP, then 3s cooldown.$(li)HUD shows Insight and the scenario countdown.$(li)Status panel (B) shows Insight, active scenario and earned titles."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)Complete First Vision (use Spirit Vision in time): +5 Insight, Role Actor title, scenario clears.$(li)Let the timer expire: Madness rises, scenario clears.$(li)Take damage during windup: 'Ability interrupted!' and no effect fires."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)Save/reload and die/respawn: titles, insight, cooldowns and scenario persist.$(li)Patchouli: new 'Abilities & Progression' category with Ability Engine, Spirit Vision, Scenarios, Titles, Insight."
+    }
+  ]
+}

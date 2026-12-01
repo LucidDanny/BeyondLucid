@@ -30,5 +30,29 @@
   "screen.lotm.codex.seer": "Sequence 9 - Seer",
   "screen.lotm.codex.seer.hint": "Act the role of a mysterious seer to digest the potion.",
 
+  "screen.lotm.status.insight": "Insight: %d",
+  "screen.lotm.status.scenario": "Scenario: %s (left)",
+  "screen.lotm.status.titles": "Titles: %d",
+
+  "ability.lotm.spirit_vision.name": "Spirit Vision",
+  "ability.lotm.spirit_vision.activate": "You gaze beyond the veil...",
+  "ability.lotm.cooldown": "On cooldown: %ds",
+  "ability.lotm.no_spirituality": "Not enough Spirituality.",
+  "ability.lotm.interrupted": "Ability interrupted!",
+
+  "title.lotm.seer.name": "Seer",
+  "title.lotm.seer.desc": "+10 max Spirituality.",
+  "title.lotm.first_vision.name": "First Vision",
+  "title.lotm.first_vision.desc": "+5 max Spirituality.",
+  "title.lotm.role_actor.name": "Role Actor",
+  "title.lotm.role_actor.desc": "+5 max Spirituality.",
+  "title.lotm.granted": "Title earned: %s",
+
+  "scenario.lotm.first_vision.name": "First Vision",
+  "scenario.lotm.first_vision.objective": "Use Spirit Vision (slot 1 / Z) before time runs out.",
+  "scenario.lotm.started": "Scenario started: %s",
+  "scenario.lotm.complete": "Scenario complete! +%d Insight",
+  "scenario.lotm.failed": "Scenario failed. Madness rises.",
+
   "lotm.message.spirit": "%s was consumed by spirit"
 }

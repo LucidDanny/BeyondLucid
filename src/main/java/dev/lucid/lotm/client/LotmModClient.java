@@ -40,10 +40,15 @@ public final class LotmModClient {
         while (LotmKeybinds.OPEN_CODEX.consumeClick()) {
             mc.setScreen(new CodexScreen());
         }
-        // Ability slot keys (Z/X/C) are stubs until P1 abilities exist.
-        while (LotmKeybinds.SLOT_1.consumeClick()) {}
-        while (LotmKeybinds.SLOT_2.consumeClick()) {}
-        while (LotmKeybinds.SLOT_3.consumeClick()) {}
+        while (LotmKeybinds.SLOT_1.consumeClick()) {
+            dev.lucid.lotm.network.UseAbilityPacket.send(0);
+        }
+        while (LotmKeybinds.SLOT_2.consumeClick()) {
+            dev.lucid.lotm.network.UseAbilityPacket.send(1);
+        }
+        while (LotmKeybinds.SLOT_3.consumeClick()) {
+            dev.lucid.lotm.network.UseAbilityPacket.send(2);
+        }
     }
 
     public static final class HudLayer implements LayeredDraw.Layer {
@@ -60,6 +65,13 @@ public final class LotmModClient {
             g.drawString(mc.font, "SP " + (int) state.spirituality() + "/" + (int) state.maxSpirituality(), x, y + 4, 0xFFD8F4FF, true);
             g.fill(x, y + 16, x + 120, y + 18, 0xFFFF4040);
             g.drawString(mc.font, "MAD " + (int) state.madness(), x, y + 20, 0xFFD8F4FF, true);
+
+            dev.lucid.lotm.state.ProgressData progress = mc.player.getData(dev.lucid.lotm.state.PlayerStateProvider.progressType());
+            g.drawString(mc.font, "Insight " + progress.insight(), x, y + 34, 0xFFC8A0FF, true);
+            if (progress.hasScenario()) {
+                int sec = progress.scenarioTicksLeft() / 20;
+                g.drawString(mc.font, progress.scenarioCompleted() ? "Scenario: objective done" : "Scenario: " + sec + "s", x, y + 46, 0xFFFFD070, true);
+            }
         }
     }
 }
