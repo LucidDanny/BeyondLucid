@@ -1,7 +1,8 @@
 {
   "key.categories.lotm": "Lord of the Mysteries",
+  "key.lotm.open_menu": "Open Main Menu",
   "key.lotm.open_status": "Open Status Panel",
-  "key.lotm.ability_wheel": "Open Ability Wheel",
+  "key.lotm.wheel": "Hold for Ability Wheel",
   "key.lotm.open_codex": "Open Codex",
   "key.lotm.slot_1": "Ability Slot 1",
   "key.lotm.slot_2": "Ability Slot 2",
@@ -29,6 +30,9 @@
   "screen.lotm.codex.fool": "Pathway of the Fool",
   "screen.lotm.codex.seer": "Sequence 9 - Seer",
   "screen.lotm.codex.seer.hint": "Act the role of a mysterious seer to digest the potion.",
+  "screen.lotm.codex.pathway": "Current Pathway: %s",
+  "screen.lotm.codex.sequence": "Current Sequence: %d",
+  "screen.lotm.codex.not_beyonder": "You have not yet consumed a Beyonder Potion.",
 
   "screen.lotm.status.insight": "Insight: %d",
   "screen.lotm.status.scenario": "Scenario: %s (left)",
@@ -53,6 +57,44 @@
   "scenario.lotm.started": "Scenario started: %s",
   "scenario.lotm.complete": "Scenario complete! +%d Insight",
   "scenario.lotm.failed": "Scenario failed. Madness rises.",
+
+  "screen.lotm.menu": "Lord of the Mysteries",
+  "screen.lotm.tab.status": "Status",
+  "screen.lotm.tab.abilities": "Abilities",
+  "screen.lotm.tab.titles": "Titles",
+  "screen.lotm.tab.scenarios": "Scenarios",
+  "screen.lotm.tab.codex": "Codex",
+  "screen.lotm.tab.settings": "Settings",
+
+  "screen.lotm.abilities.header": "Abilities",
+  "screen.lotm.abilities.cost_cd": "Cost: %d SP | CD: %ds",
+  "screen.lotm.abilities.equipped_slot": "Equipped in slot %d",
+  "screen.lotm.abilities.slot": "Slot %d",
+  "screen.lotm.abilities.wheel": "+Wheel",
+  "screen.lotm.abilities.unequip": "Unequip",
+  "screen.lotm.abilities.no_registry": "Ability registry not loaded.",
+  "screen.lotm.abilities.equip_info": "Use Abilities tab buttons to equip to slots 1/2/3 or Wheel",
+
+  "screen.lotm.titles.header": "Titles",
+  "screen.lotm.titles.none": "No titles earned yet.",
+  "screen.lotm.titles.total_known": "Total known: %d",
+
+  "screen.lotm.scenarios.header": "Scenarios",
+  "screen.lotm.scenarios.none": "No active scenario.",
+  "screen.lotm.scenarios.active": "Active: %s",
+  "screen.lotm.scenarios.objective": "Objective: %s",
+  "screen.lotm.scenarios.time": "Time: %s",
+  "screen.lotm.scenarios.complete": "Complete",
+  "screen.lotm.scenarios.time_left": "Time left: %ds",
+
+  "screen.lotm.settings.header": "Settings (Server-Authoritative)",
+  "screen.lotm.settings.madness": "Enable Madness: %s",
+  "screen.lotm.settings.spirit_regen": "Spirituality Regen: %s",
+  "screen.lotm.settings.particle_budget": "Particle Budget: %d",
+  "screen.lotm.settings.server_note": "These settings are server-authoritative. Edit the config file to change them.",
+
+  "screen.lotm.wheel.hint": "Release R to cast",
+  "screen.lotm.wheel.empty": "No abilities equipped",
 
   "lotm.message.spirit": "%s was consumed by spirit"
 }

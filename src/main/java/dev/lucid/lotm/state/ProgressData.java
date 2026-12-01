@@ -72,6 +72,23 @@ public record ProgressData(
         return new ProgressData(cooldowns, titles, insight, updated, activeScenario, scenarioTicksLeft, scenarioCompleted);
     }
 
+    public ProgressData unequip(int slot) {
+        if (slot < 0 || slot >= equippedSlots.size()) return this;
+        return equip(slot, NONE);
+    }
+
+    /** All non-empty equipped abilities with their slot index (for the ability wheel). */
+    public List<Slot> wheelSlots() {
+        List<Slot> result = new ArrayList<>();
+        for (int i = 0; i < equippedSlots.size(); i++) {
+            ResourceLocation id = equippedSlots.get(i);
+            if (!NONE.equals(id)) result.add(new Slot(i, id));
+        }
+        return result;
+    }
+
+    public record Slot(int index, ResourceLocation id) {}
+
     public ProgressData startScenario(ResourceLocation id, int deadlineTicks) {
         return new ProgressData(cooldowns, titles, insight, equippedSlots, id, deadlineTicks, false);
     }

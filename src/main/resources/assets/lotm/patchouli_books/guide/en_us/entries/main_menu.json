@@ -1,0 +1,16 @@
+{
+  "name": "Main Menu",
+  "icon": "minecraft:nether_star",
+  "category": "lotm:abilities",
+  "priority": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Press $(key:lotm.open_menu) to open the main menu. Everything is reachable here via the tab buttons: Status, Abilities, Titles, Scenarios, Codex and Settings."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)Status - pathway, sequence, Spirituality, Digestion, Madness, Insight.$(li)Abilities - select and equip abilities into slots 1-3 (quick-cast) or W (wheel-only overflow).$(li)Titles - earned titles and their bonuses.$(li)Scenarios - active objective and time left.$(li)Codex - pathway/sequence reference.$(li)Settings - read-only config summary."
+    }
+  ]
+}

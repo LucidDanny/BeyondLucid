@@ -6,7 +6,11 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Abilities are server-authoritative. Pressing a slot key (Z / X / C) sends a request to the server, which checks your pathway, Spirituality cost and cooldown before anything happens."
+      "text": "Abilities are server-authoritative. Equip them from the main menu (Abilities tab), then activate them in two ways:"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)Quick-cast: press Z / X / C to activate the ability in slot 1 / 2 / 3.$(li)Wheel: hold R to expand the radial wheel around the crosshair, move the mouse to highlight an ability, then release R to cast it. The wheel shows ALL equipped abilities, including overflow beyond the 3 keybinds."
     },
     {
       "type": "patchouli:text",

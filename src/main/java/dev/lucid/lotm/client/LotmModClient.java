@@ -2,8 +2,7 @@ package dev.lucid.lotm.client;
 
 import dev.lucid.lotm.LotmMod;
 import dev.lucid.lotm.client.ui.AbilityWheelScreen;
-import dev.lucid.lotm.client.ui.CodexScreen;
-import dev.lucid.lotm.client.ui.StatusScreen;
+import dev.lucid.lotm.client.ui.LotmMenuScreen;
 import dev.lucid.lotm.state.PlayerState;
 import dev.lucid.lotm.state.PlayerStateProvider;
 import net.minecraft.client.DeltaTracker;
@@ -31,14 +30,18 @@ public final class LotmModClient {
     private static void onClientTick(net.neoforged.neoforge.client.event.ClientTickEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.screen != null) return;
-        while (LotmKeybinds.OPEN_STATUS.consumeClick()) {
-            mc.setScreen(new StatusScreen());
+        while (LotmKeybinds.OPEN_MENU.consumeClick()) {
+            mc.setScreen(new LotmMenuScreen(LotmMenuScreen.Tab.STATUS));
         }
-        while (LotmKeybinds.ABILITY_WHEEL.consumeClick()) {
-            mc.setScreen(new AbilityWheelScreen());
+        while (LotmKeybinds.OPEN_STATUS.consumeClick()) {
+            mc.setScreen(new LotmMenuScreen(LotmMenuScreen.Tab.STATUS));
         }
         while (LotmKeybinds.OPEN_CODEX.consumeClick()) {
-            mc.setScreen(new CodexScreen());
+            mc.setScreen(new LotmMenuScreen(LotmMenuScreen.Tab.CODEX));
+        }
+        // Open wheel on initial press of R (hold to expand, release to cast)
+        while (LotmKeybinds.WHEEL.consumeClick()) {
+            mc.setScreen(new AbilityWheelScreen());
         }
         while (LotmKeybinds.SLOT_1.consumeClick()) {
             dev.lucid.lotm.network.UseAbilityPacket.send(0);

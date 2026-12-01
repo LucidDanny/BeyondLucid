@@ -28,5 +28,10 @@ public final class LotmPackets {
                 UseAbilityPacket.STREAM_CODEC,
                 UseAbilityPacket::handle
         );
+        registrar.playToServer(
+                EquipAbilityPacket.TYPE,
+                EquipAbilityPacket.STREAM_CODEC,
+                EquipAbilityPacket::handle
+        );
     }
 }
