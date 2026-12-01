@@ -1,0 +1,15 @@
+{
+  "name": "Madness",
+  "icon": "minecraft:ghast_tear",
+  "category": "lotm:getting_started",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Madness accumulates when you act against your role, fail to digest a potion, or dabble in powers beyond your Sequence."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "At high Madness you lose control. Rest, act the role, and keep Madness low to stay yourself."
+    }
+  ]
+}

@@ -10,6 +10,10 @@ public class CodexScreen extends SystemPanelScreen {
 
     @Override
     protected void renderContent(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        g.drawString(font, Component.translatable("screen.lotm.codex.empty"), panelX + 10, panelY + 28, TEXT, false);
+        int x = panelX + 10;
+        int y = panelY + 28;
+        g.drawString(font, Component.translatable("screen.lotm.codex.fool"), x, y, TEXT, false); y += 14;
+        g.drawString(font, Component.translatable("screen.lotm.codex.seer"), x, y, TEXT, false); y += 14;
+        g.drawString(font, Component.translatable("screen.lotm.codex.seer.hint"), x, y, TEXT, false);
     }
 }

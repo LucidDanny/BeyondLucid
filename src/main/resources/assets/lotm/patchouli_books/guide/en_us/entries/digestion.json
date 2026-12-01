@@ -1,0 +1,15 @@
+{
+  "name": "Digestion",
+  "icon": "minecraft:fermented_spider_eye",
+  "category": "lotm:getting_started",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A new potion must be digested. Acting in line with your Sequence's role fills the Digestion meter."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "When Digestion reaches 100%, you advance to the next Sequence, gaining Spirituality and new abilities."
+    }
+  ]
+}

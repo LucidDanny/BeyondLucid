@@ -1,0 +1,15 @@
+{
+  "name": "The Fool Pathway",
+  "icon": "minecraft:spyglass",
+  "category": "lotm:pathways",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The Fool pathway governs mystery, deception, and the unseen. Its Sequences climb from Seer toward the Marionettist and beyond."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Sequence 9 - Seer: the first step. You sense the unseen and glimpse the threads of fate. Act the role of a mysterious seer to digest the potion."
+    }
+  ]
+}

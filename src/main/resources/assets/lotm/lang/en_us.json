@@ -9,6 +9,10 @@
 
   "item.lotm.beyonder_potion": "Beyonder Potion",
   "item.lotm.beyonder_potion.tooltip": "Drink to begin a pathway. Beware: the potion must be digested by acting the role.",
+  "item.lotm.beyonder_potion.drink": "You drink the Beyonder Potion. The Fool pathway opens before you.",
+  "item.lotm.beyonder_potion.already": "You already walk a pathway.",
+
+  "itemGroup.lotm": "Lord of the Mysteries",
 
   "screen.lotm.status": "System Panel",
   "screen.lotm.status.pathway": "Pathway: %s",
@@ -16,12 +20,15 @@
   "screen.lotm.status.spirituality": "Spirituality: %d / %d",
   "screen.lotm.status.digestion": "Digestion: %d%%",
   "screen.lotm.status.madness": "Madness: %d",
+  "screen.lotm.status.lost_control": "LOSS OF CONTROL",
 
   "screen.lotm.ability_wheel": "Ability Wheel",
   "screen.lotm.ability_wheel.empty": "No abilities equipped.",
 
   "screen.lotm.codex": "Codex",
-  "screen.lotm.codex.empty": "The Codex is empty.",
+  "screen.lotm.codex.fool": "Pathway of the Fool",
+  "screen.lotm.codex.seer": "Sequence 9 - Seer",
+  "screen.lotm.codex.seer.hint": "Act the role of a mysterious seer to digest the potion.",
 
   "lotm.message.spirit": "%s was consumed by spirit"
 }
