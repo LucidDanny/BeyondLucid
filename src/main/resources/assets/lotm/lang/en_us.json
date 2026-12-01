@@ -1,0 +1,17 @@
+{
+  "key.categories.lotm": "Lord of the Mysteries",
+  "key.lotm.open_status": "Open Status Panel",
+  "key.lotm.ability_wheel": "Open Ability Wheel",
+
+  "item.lotm.beyonder_potion": "Beyonder Potion",
+  "item.lotm.beyonder_potion.tooltip": "Drink to begin a pathway. Beware: the potion must be digested by acting the role.",
+
+  "screen.lotm.status": "System Panel",
+  "screen.lotm.status.pathway": "Pathway: %s",
+  "screen.lotm.status.sequence": "Sequence: %d",
+  "screen.lotm.status.spirituality": "Spirituality: %d / %d",
+  "screen.lotm.status.digestion": "Digestion: %d%%",
+  "screen.lotm.status.madness": "Madness: %d",
+
+  "lotm.message.spirit": "%s was consumed by spirit"
+}
