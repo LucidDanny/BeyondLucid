@@ -2,7 +2,7 @@ package dev.lucid.lotm.network;
 
 import dev.lucid.lotm.LotmMod;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.network.registration.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 public final class LotmPackets {
     private LotmPackets() {}

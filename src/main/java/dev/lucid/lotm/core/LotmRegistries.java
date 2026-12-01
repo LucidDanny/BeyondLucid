@@ -9,6 +9,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.Registry;
 import net.neoforged.neoforge.registries.NewRegistryEvent;
+import net.neoforged.neoforge.registries.RegistryBuilder;
 
 public final class LotmRegistries {
     public static final ResourceKey<Registry<Ability>> ABILITY_KEY =
@@ -23,9 +24,9 @@ public final class LotmRegistries {
     private LotmRegistries() {}
 
     public static void registerAll(NewRegistryEvent event) {
-        event.register(ABILITY_KEY, builder -> builder.simple(Ability.class));
-        event.register(PATHWAY_KEY, builder -> builder.simple(Pathway.class));
-        event.register(SEQUENCE_KEY, builder -> builder.simple(SequenceDefinition.class));
-        event.register(ACADEMY_ACTION_KEY, builder -> builder.simple(AcademyAction.class));
+        event.create(new RegistryBuilder<>(ABILITY_KEY));
+        event.create(new RegistryBuilder<>(PATHWAY_KEY));
+        event.create(new RegistryBuilder<>(SEQUENCE_KEY));
+        event.create(new RegistryBuilder<>(ACADEMY_ACTION_KEY));
     }
 }

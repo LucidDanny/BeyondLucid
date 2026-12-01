@@ -24,7 +24,7 @@ public final class LotmKeybinds {
     private LotmKeybinds() {}
 
     public static void register(net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent event) {
-        event.registerKeyMapping(OPEN_STATUS);
-        event.registerKeyMapping(ABILITY_WHEEL);
+        event.register(OPEN_STATUS);
+        event.register(ABILITY_WHEEL);
     }
 }

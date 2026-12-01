@@ -7,24 +7,23 @@ import dev.lucid.lotm.state.PlayerStateProvider;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.neoforged.api.distmarker.Dist;
+import net.minecraft.client.gui.LayeredDraw;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.DistExecutor;
-import net.neoforged.neoforge.client.event.RegisterGuiOverlaysEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.client.gui.overlay.IGuiOverlay;
 
 public final class LotmModClient {
     private LotmModClient() {}
 
     public static void register(IEventBus modBus) {
         modBus.addListener(RegisterKeyMappingsEvent.class, LotmKeybinds::register);
-        modBus.addListener(RegisterGuiOverlaysEvent.class, LotmModClient::onRegisterOverlays);
+        modBus.addListener(RegisterGuiLayersEvent.class, LotmModClient::onRegisterLayers);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(LotmModClient::onClientTick);
     }
 
-    private static void onRegisterOverlays(RegisterGuiOverlaysEvent event) {
-        event.registerAboveAll(LotmMod.MOD_ID + ":hud", HudOverlay.INSTANCE);
+    private static void onRegisterLayers(RegisterGuiLayersEvent event) {
+        event.registerAboveAll(ResourceLocation.fromNamespaceAndPath(LotmMod.MOD_ID, "hud"), HudLayer.INSTANCE);
     }
 
     private static void onClientTick(net.neoforged.neoforge.client.event.ClientTickEvent.Post event) {
@@ -38,14 +37,14 @@ public final class LotmModClient {
         }
     }
 
-    public static final class HudOverlay implements IGuiOverlay {
-        public static final HudOverlay INSTANCE = new HudOverlay();
+    public static final class HudLayer implements LayeredDraw.Layer {
+        public static final HudLayer INSTANCE = new HudLayer();
 
         @Override
         public void render(GuiGraphics g, DeltaTracker deltaTracker) {
             Minecraft mc = Minecraft.getInstance();
             if (mc.player == null || mc.options.hideGui) return;
-            PlayerState state = mc.player.getData(PlayerStateProvider.PLAYER_STATE);
+            PlayerState state = mc.player.getData(PlayerStateProvider.type());
             int x = 6;
             int y = 6;
             g.fill(x, y, x + 120, y + 2, 0xFF3FC8FF);

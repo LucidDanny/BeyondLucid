@@ -129,9 +129,18 @@ dependencies {
     // Raw's Visual Keybinder (dev keybind display)
     localRuntime "curse.maven:raws-visual-keybinder-1020759:8055151"
 
+    // ---- Test ----
+    testImplementation platform('org.junit:junit-bom:5.10.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
     // ---- Performance / renderer dev mods (Embeddium profile G) ----
     // Add exact CurseMaven/Modrinth coordinates after verifying at P0; see docs/compatibility/test-matrix.md.
     // localRuntime "curse.maven:embeddium-XXXX:XXXX"
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {

@@ -16,7 +16,7 @@ public class StatusScreen extends SystemPanelScreen {
         int x = panelX + 10;
         int y = panelY + 28;
         if (Minecraft.getInstance().player == null) return;
-        PlayerState state = Minecraft.getInstance().player.getData(PlayerStateProvider.PLAYER_STATE);
+        PlayerState state = Minecraft.getInstance().player.getData(PlayerStateProvider.type());
 
         g.drawString(font, Component.translatable("screen.lotm.status.pathway", state.pathway().toString()), x, y, TEXT, false); y += 12;
         g.drawString(font, Component.translatable("screen.lotm.status.sequence", state.sequence()), x, y, TEXT, false); y += 12;
