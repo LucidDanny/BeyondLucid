@@ -2,6 +2,10 @@
   "key.categories.lotm": "Lord of the Mysteries",
   "key.lotm.open_status": "Open Status Panel",
   "key.lotm.ability_wheel": "Open Ability Wheel",
+  "key.lotm.open_codex": "Open Codex",
+  "key.lotm.slot_1": "Ability Slot 1",
+  "key.lotm.slot_2": "Ability Slot 2",
+  "key.lotm.slot_3": "Ability Slot 3",
 
   "item.lotm.beyonder_potion": "Beyonder Potion",
   "item.lotm.beyonder_potion.tooltip": "Drink to begin a pathway. Beware: the potion must be digested by acting the role.",
@@ -12,6 +16,12 @@
   "screen.lotm.status.spirituality": "Spirituality: %d / %d",
   "screen.lotm.status.digestion": "Digestion: %d%%",
   "screen.lotm.status.madness": "Madness: %d",
+
+  "screen.lotm.ability_wheel": "Ability Wheel",
+  "screen.lotm.ability_wheel.empty": "No abilities equipped.",
+
+  "screen.lotm.codex": "Codex",
+  "screen.lotm.codex.empty": "The Codex is empty.",
 
   "lotm.message.spirit": "%s was consumed by spirit"
 }

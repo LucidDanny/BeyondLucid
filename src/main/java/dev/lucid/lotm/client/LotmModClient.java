@@ -1,6 +1,8 @@
 package dev.lucid.lotm.client;
 
 import dev.lucid.lotm.LotmMod;
+import dev.lucid.lotm.client.ui.AbilityWheelScreen;
+import dev.lucid.lotm.client.ui.CodexScreen;
 import dev.lucid.lotm.client.ui.StatusScreen;
 import dev.lucid.lotm.state.PlayerState;
 import dev.lucid.lotm.state.PlayerStateProvider;
@@ -33,8 +35,15 @@ public final class LotmModClient {
             mc.setScreen(new StatusScreen());
         }
         while (LotmKeybinds.ABILITY_WHEEL.consumeClick()) {
-            // P0: ability wheel stub — no screen yet.
+            mc.setScreen(new AbilityWheelScreen());
         }
+        while (LotmKeybinds.OPEN_CODEX.consumeClick()) {
+            mc.setScreen(new CodexScreen());
+        }
+        // Ability slot keys (Z/X/C) are stubs until P1 abilities exist.
+        while (LotmKeybinds.SLOT_1.consumeClick()) {}
+        while (LotmKeybinds.SLOT_2.consumeClick()) {}
+        while (LotmKeybinds.SLOT_3.consumeClick()) {}
     }
 
     public static final class HudLayer implements LayeredDraw.Layer {

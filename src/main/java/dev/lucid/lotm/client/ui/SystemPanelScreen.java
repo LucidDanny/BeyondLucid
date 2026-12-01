@@ -10,7 +10,7 @@ import net.minecraft.network.chat.Component;
  * Subclasses fill in content. Behavior is inspired by progression-mod main menus (original code/assets).
  */
 public abstract class SystemPanelScreen extends Screen {
-    protected static final int PANEL_BG = 0xCC0A1428;      // translucent deep-blue
+    protected static final int PANEL_BG = 0xF20A1428;      // near-opaque deep-blue (crisp)
     protected static final int PANEL_BORDER = 0xFF3FC8FF;  // glowing cyan
     protected static final int PANEL_HEADER = 0xFF0E2A4A;
     protected static final int TEXT = 0xFFD8F4FF;
@@ -34,10 +34,11 @@ public abstract class SystemPanelScreen extends Screen {
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        renderBackground(g, mouseX, mouseY, partialTick);
+        // super.render() already renders the background (single blur) + renderables.
+        // Draw the panel on top so it stays crisp (do NOT call renderBackground again).
+        super.render(g, mouseX, mouseY, partialTick);
         drawPanel(g);
         renderContent(g, mouseX, mouseY, partialTick);
-        super.render(g, mouseX, mouseY, partialTick);
     }
 
     protected void drawPanel(GuiGraphics g) {
