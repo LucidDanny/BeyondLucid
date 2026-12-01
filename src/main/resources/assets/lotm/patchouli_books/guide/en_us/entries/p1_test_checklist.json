@@ -1,0 +1,24 @@
+{
+  "name": "P1 Test Checklist",
+  "icon": "minecraft:writable_book",
+  "category": "lotm:changelog",
+  "priority": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Everything changed in the P1 commit, to test in-game.$(br)$(li)Creative tab 'Lord of the Mysteries' shows the Beyonder Potion.$(li)Drink the potion: you become the Fool, Sequence 9; potion is consumed.$(li)Drink again: 'already walk a pathway' message; potion not consumed."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)Status screen (B): shows Pathway, Sequence, Spirituality, Digestion, Madness.$(li)Spirituality regenerates over time (HUD + status).$(li)Madness slowly decays.$(li)At 100 Madness: 'LOSS OF CONTROL' shows on the status screen."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)Ability Wheel (R): opens with 3 empty slots.$(li)Codex (J): shows the Fool pathway and Seer (Sequence 9) entries.$(li)Slot keys Z / X / C: do nothing yet (expected until P2)."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)Save and reload: your pathway/sequence/spirituality/digestion/madness persist.$(li)Die and respawn: state is kept (copyOnDeath).$(li)Patchouli book 'Lord of the Mysteries' appears in the Tools & Utilities creative tab, with Getting Started, Pathways & Sequences, and this Changelog category."
+    }
+  ]
+}
